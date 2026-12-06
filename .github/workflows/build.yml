@@ -9,14 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack and add model
-        run: |
-          unzip -q VoiceToText.zip
-          cd VoiceToText
-          rm -f app/src/main/assets/model/PUT_MODEL_HERE.txt
-          curl -L -o m.zip https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip
-          unzip -q m.zip
-          cp -r vosk-model-small-ru-0.22/* app/src/main/assets/model/
+      - run: unzip -q RoleChat.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -25,11 +18,11 @@ jobs:
         with:
           gradle-version: 8.7
       - name: Build
-        working-directory: VoiceToText
+        working-directory: RoleChat
         run: gradle assembleDebug --no-daemon
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp VoiceToText/app/build/outputs/apk/debug/app-debug.apk VoiceToText.apk
-          gh release create "v${{ github.run_number }}" VoiceToText.apk --title "Build ${{ github.run_number }}"
+          cp RoleChat/app/build/outputs/apk/debug/app-debug.apk RoleChat.apk
+          gh release create "v${{ github.run_number }}" RoleChat.apk --title "RoleChat ${{ github.run_number }}"
